@@ -437,9 +437,7 @@
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/marked@14.1.2/marked.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/common.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/languages/java.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/languages/yaml.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mermaid@11.3.0/dist/mermaid.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
@@ -598,7 +596,9 @@
             wrap.className = "code-wrap";
             pre.parentNode.insertBefore(wrap, pre);
             wrap.appendChild(pre);
-            hljs.highlightElement(code);
+            if (window.hljs && typeof window.hljs.highlightElement === "function") {
+              try { window.hljs.highlightElement(code); } catch (_) {}
+            }
             const btn = document.createElement("button");
             btn.className = "copy-btn";
             btn.textContent = "Copy";
