@@ -558,7 +558,20 @@
         const res = await fetch(path);
         if (!res.ok) throw new Error("HTTP " + res.status);
         const md = await res.text();
-        contentEl.innerHTML = marked.parse(md);
+        // Protect LaTeX math blocks from Markdown underscore/emphasis parsing
+        const mathBlocks = [];
+        const safeMd = md
+          .replace(/\$\$([\s\S]+?)\$\$/g, (m) => {
+            mathBlocks.push(m);
+            return `@@MATH_${mathBlocks.length - 1}@@`;
+          })
+          .replace(/(?<!\$)\$(?!\$)([^\n$]+?)\$(?!\$)/g, (m) => {
+            mathBlocks.push(m);
+            return `@@MATH_${mathBlocks.length - 1}@@`;
+          });
+        let html = marked.parse(safeMd);
+        html = html.replace(/@@MATH_(\d+)@@/g, (_, i) => mathBlocks[Number(i)]);
+        contentEl.innerHTML = html;
 
         // Rewrite internal .md links to hash navigation
         contentEl.querySelectorAll("a").forEach(a => {
