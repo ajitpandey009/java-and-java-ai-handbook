@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+
+# Large video binaries (share separately or via GitHub Releases)
+instagram-reel/*.mp4
+
+# Temp / logs
+*.log
+*.tmp
