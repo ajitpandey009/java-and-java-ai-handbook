@@ -6,8 +6,8 @@
 .vscode/
 *.iml
 
-# Large video binaries (share separately or via GitHub Releases)
-instagram-reel/*.mp4
+# Local-only marketing / reel assets (kept on disk, not published)
+instagram-reel/
 
 # Temp / logs
 *.log
