@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Java + Java AI Handbook (Basic to Pro)</title>
+  <meta name="description" content="Complete Java + Java AI Handbook from Basic to Pro: Core Java, Modern Java 17/21/25, JVM, Concurrency, ONNX/DJL/Tribuo, Spring AI, LangChain4j, RAG, MCP & Production Architecture." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/styles/tokyo-night-dark.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-elev: #0f172a;
+      --bg-card: #111b30;
+      --border: #1e293b;
+      --text: #e2e8f0;
+      --heading: #f8fafc;
+      --muted: #94a3b8;
+      --cyan: #22d3ee;
+      --violet: #a78bfa;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --sidebar-w: 300px;
+      --topbar-h: 60px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(900px 500px at 10% -10%, rgba(34, 211, 238, 0.08), transparent 60%),
+        radial-gradient(800px 500px at 95% 10%, rgba(167, 139, 250, 0.08), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* Reading progress bar */
+    #progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--violet), var(--emerald));
+      z-index: 1000;
+      transition: width 0.08s linear;
+    }
+
+    /* Top bar */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--topbar-h);
+      background: rgba(7, 11, 20, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      z-index: 900;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--heading);
+      font-weight: 800;
+      font-size: 0.98rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan);
+    }
+
+    .brand span { color: var(--cyan); }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .menu-btn {
+      display: none;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      color: var(--heading);
+      border-radius: 8px;
+      width: 36px;
+      height: 36px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-ghost {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      transition: border-color 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    .btn-star {
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.16), rgba(167, 139, 250, 0.16));
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      color: var(--heading);
+    }
+
+    /* Sidebar */
+    aside {
+      position: fixed;
+      top: var(--topbar-h);
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-w);
+      background: rgba(10, 15, 28, 0.96);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      padding: 16px 14px 40px;
+      z-index: 800;
+      transition: transform 0.22s ease;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--heading);
+      font-size: 0.86rem;
+      outline: none;
+      margin-bottom: 14px;
+      font-family: inherit;
+    }
+
+    .search-box:focus { border-color: var(--cyan); }
+
+    .nav-group {
+      margin-top: 16px;
+      margin-bottom: 6px;
+      padding: 0 8px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .nav-link {
+      display: block;
+      padding: 7px 10px;
+      margin: 2px 0;
+      border-radius: 8px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border-left: 2px solid transparent;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .nav-link:hover {
+      background: rgba(34, 211, 238, 0.08);
+      color: var(--heading);
+    }
+
+    .nav-link.active {
+      background: rgba(34, 211, 238, 0.12);
+      color: var(--cyan);
+      border-left-color: var(--cyan);
+      font-weight: 600;
+    }
+
+    .nav-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 750;
+    }
+
+    /* Main content */
+    main {
+      margin-left: var(--sidebar-w);
+      padding: calc(var(--topbar-h) + 36px) 44px 80px;
+      max-width: calc(var(--sidebar-w) + 920px);
+    }
+
+    article h1 {
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--heading);
+      line-height: 1.2;
+      margin: 0 0 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    article h2 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--heading);
+      margin-top: 2.2em;
+      margin-bottom: 0.6em;
+      letter-spacing: -0.02em;
+    }
+
+    article h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--cyan);
+      margin-top: 1.6em;
+      margin-bottom: 0.45em;
+    }
+
+    article p, article li { color: var(--text); font-size: 0.98rem; }
+    article strong { color: var(--heading); }
+    article a { color: var(--cyan); text-decoration: none; border-bottom: 1px dotted rgba(34, 211, 238, 0.45); }
+    article a:hover { border-bottom-style: solid; }
+
+    article hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 2.4em 0;
+    }
+
+    article blockquote {
+      margin: 1.4em 0;
+      padding: 12px 18px;
+      border-left: 3px solid var(--cyan);
+      background: rgba(34, 211, 238, 0.06);
+      border-radius: 0 10px 10px 0;
+      color: var(--heading);
+    }
+
+    article blockquote p { margin: 0; }
+
+    article code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.86em;
+      background: rgba(30, 41, 59, 0.85);
+      color: #a5f3fc;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    .code-wrap {
+      position: relative;
+      margin: 1.3em 0;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0b1020;
+    }
+
+    .code-wrap pre {
+      margin: 0;
+      padding: 18px;
+      overflow-x: auto;
+      background: transparent !important;
+    }
+
+    .code-wrap pre code {
+      background: transparent;
+      padding: 0;
+      font-size: 0.84rem;
+      line-height: 1.6;
+      color: inherit;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(30, 41, 59, 0.9);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+
+    .copy-btn:hover { color: var(--cyan); border-color: var(--cyan); }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1.4em 0;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th {
+      background: var(--bg-elev);
+      color: var(--heading);
+      font-weight: 700;
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(30, 41, 59, 0.65);
+      vertical-align: top;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    /* Mermaid */
+    .mermaid {
+      margin: 1.5em 0;
+      padding: 18px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    /* Footer prev/next */
+    .pager {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .pager a {
+      flex: 1;
+      text-decoration: none;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--heading);
+      transition: border-color 0.15s, transform 0.15s;
+    }
+
+    .pager a:hover { border-color: var(--cyan); transform: translateY(-1px); }
+    .pager small { display: block; color: var(--muted); font-size: 0.75rem; margin-bottom: 3px; }
+    .pager .next { text-align: right; }
+
+    .loading {
+      color: var(--muted);
+      padding: 40px 0;
+      font-size: 0.95rem;
+    }
+
+    /* Mobile responsive */
+    @media (max-width: 900px) {
+      .menu-btn { display: flex; }
+      .btn-hide-mobile { display: none; }
+      aside { transform: translateX(-100%); box-shadow: 0 10px 40px rgba(0,0,0,0.6); }
+      aside.open { transform: translateX(0); }
+      .nav-backdrop.open { display: block; }
+      main { margin-left: 0; padding: calc(var(--topbar-h) + 22px) 18px 64px; }
+      .pager { flex-direction: column; }
+      .pager .next { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <div id="progress"></div>
+
+  <header>
+    <div class="header-left">
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle Menu">☰</button>
+      <a href="#README.md" class="brand">
+        <span class="brand-dot"></span>
+        JAVA + <span>JAVA AI</span>
+      </a>
+    </div>
+    <div class="header-actions">
+      <a href="#COMPLETE-HANDBOOK.md" class="btn-ghost btn-hide-mobile">One-Page View</a>
+      <a href="https://github.com/ajitpandey009/java-and-java-ai-handbook" target="_blank" rel="noopener" class="btn-ghost btn-star">⭐ Star on GitHub</a>
+    </div>
+  </header>
+
+  <div class="nav-backdrop" id="backdrop"></div>
+  <aside id="sidebar">
+    <input type="search" id="searchInput" class="search-box" placeholder="Search modules..." />
+    <nav id="nav"></nav>
+  </aside>
+
+  <main>
+    <article id="content"><div class="loading">Loading handbook…</div></article>
+    <div class="pager" id="pager"></div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked@14.1.2/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/common.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/languages/java.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/languages/yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11.3.0/dist/mermaid.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <script>
+    const PAGES = [
+      { group: "Start Here", items: [
+        { title: "Overview & Roadmap", path: "README.md" },
+        { title: "Complete Handbook (One Page)", path: "COMPLETE-HANDBOOK.md" },
+      ]},
+      { group: "Part 1 · Core Java", items: [
+        { title: "01. Basics, Types & Memory", path: "part-1-core-java/01-java-basics-and-types.md" },
+        { title: "02. OOP & Design", path: "part-1-core-java/02-oop-and-design.md" },
+        { title: "03. Exceptions, Generics & Collections", path: "part-1-core-java/03-exceptions-generics-collections.md" },
+        { title: "04. Functional, Streams & Date/Time", path: "part-1-core-java/04-functional-streams-optionals-datetime.md" },
+      ]},
+      { group: "Part 2 · Modern Java & JVM", items: [
+        { title: "05. Modern Java (17 / 21 / 25)", path: "part-2-modern-java-and-jvm/05-modern-java-17-21-25.md" },
+        { title: "06. Concurrency & Multithreading", path: "part-2-modern-java-and-jvm/06-concurrency-and-multithreading.md" },
+        { title: "07. JVM Internals, GC & Tuning", path: "part-2-modern-java-and-jvm/07-jvm-internals-and-performance.md" },
+      ]},
+      { group: "Part 3 · Java AI Foundations", items: [
+        { title: "08. AI/ML Math for Java Devs", path: "part-3-java-ai-foundations/08-ai-ml-math-for-java-devs.md" },
+        { title: "09. Tribuo, ONNX Runtime & DJL", path: "part-3-java-ai-foundations/09-classical-ml-and-inference-in-java.md" },
+      ]},
+      { group: "Part 4 · Spring Boot & Spring AI", items: [
+        { title: "10. Spring Boot 3 for AI Backends", path: "part-4-spring-boot-and-spring-ai/10-spring-boot-for-ai-backends.md" },
+        { title: "11. Spring AI: Core to RAG", path: "part-4-spring-boot-and-spring-ai/11-spring-ai-core-to-rag.md" },
+        { title: "12. Tools, Agents & MCP", path: "part-4-spring-boot-and-spring-ai/12-spring-ai-tools-agents-mcp.md" },
+      ]},
+      { group: "Part 5 · LangChain4j", items: [
+        { title: "13. LangChain4j Complete Guide", path: "part-5-langchain4j/13-langchain4j-complete-guide.md" },
+      ]},
+      { group: "Part 6 · Production & Capstones", items: [
+        { title: "14. Production AI Engineering", path: "part-6-production-and-architecture/14-production-ai-engineering-in-java.md" },
+        { title: "15. Capstones & Cheat Sheet", path: "part-6-production-and-architecture/15-capstone-projects-and-cheat-sheet.md" },
+      ]},
+    ];
+
+    const FLAT = PAGES.flatMap(g => g.items);
+    const navEl = document.getElementById("nav");
+    const contentEl = document.getElementById("content");
+    const pagerEl = document.getElementById("pager");
+    const sidebarEl = document.getElementById("sidebar");
+    const backdropEl = document.getElementById("backdrop");
+
+    mermaid.initialize({ startOnLoad: false, theme: "dark", securityLevel: "loose" });
+
+    marked.setOptions({
+      gfm: true,
+      breaks: false,
+    });
+
+    function buildNav(filter = "") {
+      const q = filter.trim().toLowerCase();
+      navEl.innerHTML = "";
+      for (const group of PAGES) {
+        const matches = group.items.filter(i => !q || i.title.toLowerCase().includes(q) || group.group.toLowerCase().includes(q));
+        if (!matches.length) continue;
+        const gEl = document.createElement("div");
+        gEl.className = "nav-group";
+        gEl.textContent = group.group;
+        navEl.appendChild(gEl);
+        for (const item of matches) {
+          const a = document.createElement("a");
+          a.className = "nav-link";
+          a.href = "#" + item.path;
+          a.dataset.path = item.path;
+          a.textContent = item.title;
+          a.addEventListener("click", () => closeMenu());
+          navEl.appendChild(a);
+        }
+      }
+    }
+
+    function openMenu() {
+      sidebarEl.classList.add("open");
+      backdropEl.classList.add("open");
+    }
+    function closeMenu() {
+      sidebarEl.classList.remove("open");
+      backdropEl.classList.remove("open");
+    }
+    document.getElementById("menuBtn").addEventListener("click", () => {
+      sidebarEl.classList.contains("open") ? closeMenu() : openMenu();
+    });
+    backdropEl.addEventListener("click", closeMenu);
+    document.getElementById("searchInput").addEventListener("input", e => buildNav(e.target.value));
+
+    function updateProgress() {
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - doc.clientHeight;
+      const pct = max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0;
+      document.getElementById("progress").style.width = pct + "%";
+    }
+    window.addEventListener("scroll", updateProgress, { passive: true });
+
+    function resolveRelativeMd(basePath, href) {
+      if (!href || href.startsWith("http") || href.startsWith("#") || href.startsWith("mailto:")) return null;
+      if (!href.endsWith(".md")) return null;
+      const parts = basePath.split("/").slice(0, -1);
+      for (const seg of href.split("/")) {
+        if (seg === "..") parts.pop();
+        else if (seg !== "." && seg !== "") parts.push(seg);
+      }
+      return parts.join("/");
+    }
+
+    async function loadPage(path) {
+      if (!FLAT.some(p => p.path === path)) path = "README.md";
+      document.querySelectorAll(".nav-link").forEach(a => {
+        a.classList.toggle("active", a.dataset.path === path);
+      });
+      contentEl.innerHTML = `<div class="loading">Loading…</div>`;
+      pagerEl.innerHTML = "";
+
+      try {
+        const res = await fetch(path);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const md = await res.text();
+        contentEl.innerHTML = marked.parse(md);
+
+        // Rewrite internal .md links to hash navigation
+        contentEl.querySelectorAll("a").forEach(a => {
+          const href = a.getAttribute("href");
+          const resolved = resolveRelativeMd(path, href);
+          if (resolved) {
+            a.setAttribute("href", "#" + resolved);
+          } else if (href && href.startsWith("http")) {
+            a.setAttribute("target", "_blank");
+            a.setAttribute("rel", "noopener");
+          }
+        });
+
+        // Wrap tables for mobile horizontal scroll
+        contentEl.querySelectorAll("table").forEach(t => {
+          const w = document.createElement("div");
+          w.className = "table-wrap";
+          t.parentNode.insertBefore(w, t);
+          w.appendChild(t);
+        });
+
+        // Convert mermaid code blocks & highlight other code blocks
+        const mermaidNodes = [];
+        contentEl.querySelectorAll("pre").forEach(pre => {
+          const code = pre.querySelector("code");
+          if (!code) return;
+          if (code.classList.contains("language-mermaid")) {
+            const div = document.createElement("div");
+            div.className = "mermaid";
+            div.textContent = code.textContent;
+            pre.replaceWith(div);
+            mermaidNodes.push(div);
+          } else {
+            const wrap = document.createElement("div");
+            wrap.className = "code-wrap";
+            pre.parentNode.insertBefore(wrap, pre);
+            wrap.appendChild(pre);
+            hljs.highlightElement(code);
+            const btn = document.createElement("button");
+            btn.className = "copy-btn";
+            btn.textContent = "Copy";
+            btn.addEventListener("click", async () => {
+              await navigator.clipboard.writeText(code.textContent);
+              btn.textContent = "Copied!";
+              setTimeout(() => btn.textContent = "Copy", 1500);
+            });
+            wrap.appendChild(btn);
+          }
+        });
+
+        if (mermaidNodes.length) {
+          await mermaid.run({ nodes: mermaidNodes });
+        }
+
+        // Render KaTeX math
+        if (window.renderMathInElement) {
+          renderMathInElement(contentEl, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            throwOnError: false
+          });
+        }
+
+        // Prev / Next pager
+        const idx = FLAT.findIndex(p => p.path === path);
+        const prev = idx > 0 ? FLAT[idx - 1] : null;
+        const next = idx < FLAT.length - 1 ? FLAT[idx + 1] : null;
+        pagerEl.innerHTML =
+          (prev ? `<a href="#${prev.path}"><small>← Previous</small><strong>${prev.title}</strong></a>` : `<span></span>`) +
+          (next ? `<a class="next" href="#${next.path}"><small>Next →</small><strong>${next.title}</strong></a>` : `<span></span>`);
+
+        window.scrollTo({ top: 0, behavior: "instant" });
+        updateProgress();
+        const title = FLAT[idx]?.title || "Overview";
+        document.title = `${title} · Java + Java AI Handbook`;
+      } catch (err) {
+        contentEl.innerHTML = `<h1>Could not load page</h1><p>Error: ${err.message}</p>`;
+      }
+    }
+
+    function currentPath() {
+      const h = location.hash.replace(/^#/, "");
+      return h || "README.md";
+    }
+
+    buildNav();
+    loadPage(currentPath());
+    window.addEventListener("hashchange", () => loadPage(currentPath()));
+  </script>
+</body>
+</html>
